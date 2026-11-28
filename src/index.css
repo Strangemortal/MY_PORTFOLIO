@@ -4,6 +4,21 @@
 
 :root {
   color-scheme: light dark;
+  --sk-page: #fefae0;
+  --sk-ink: #2c251d;
+  --sk-mute: #6b6154;
+  --sk-line: #ccd5ae;
+  --sk-chip: #faedcd;
+  --sk-pink: #d4a373;
+}
+
+html.dark {
+  --sk-page: #161412;
+  --sk-ink: #fefae0;
+  --sk-mute: #c7bfa8;
+  --sk-line: rgba(204, 213, 174, 0.18);
+  --sk-chip: #211e1a;
+  --sk-pink: #d4a373;
 }
 
 html {
@@ -18,43 +33,66 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Focus ring */
+:focus-visible {
+  outline: 2.5px solid #d4a373;
+  outline-offset: 3px;
+}
+
+/* Sakuga Gallery Card & Pill primitives */
+.sakuga-card {
+  border: 1.5px solid var(--sk-line);
+  border-radius: 18px;
+}
+
+.sakuga-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--sk-line);
+  border-radius: 999px;
+  transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sakuga-pill:hover {
+  border-color: #d4a373;
+}
+
 /* Light & Dark Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #001427;
+  background: #161412;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #0A4174;
+  background: #3a332b;
   border-radius: 9999px;
-  border: 2px solid #001427;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #49769F;
+  background: #d4a373;
 }
 
 html.light ::-webkit-scrollbar-track {
-  background: #F0F7FC;
+  background: #fefae0;
 }
 html.light ::-webkit-scrollbar-thumb {
-  background: #BDD8E9;
+  background: #ccd5ae;
   border-radius: 9999px;
-  border: 2px solid #F0F7FC;
 }
 html.light ::-webkit-scrollbar-thumb:hover {
-  background: #6EA2B3;
+  background: #d4a373;
 }
 
 /* Selection highlight */
 html.dark ::selection {
-  background-color: #0A4174;
-  color: #BDD8E9;
+  background-color: rgba(212, 163, 115, 0.35);
+  color: #fefae0;
 }
 html.light ::selection {
-  background-color: #BDD8E9;
-  color: #001D39;
+  background-color: #faedcd;
+  color: #2c251d;
 }
 
 /* 3D and perspective utilities */
@@ -70,29 +108,16 @@ html.light ::selection {
   backface-visibility: hidden;
 }
 
-/* Adaptive Sapphire & Midnight Glassmorphism */
-html.dark .glass-panel {
-  background: linear-gradient(135deg, rgba(10, 65, 116, 0.3) 0%, rgba(0, 29, 57, 0.7) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(78, 142, 162, 0.22);
-  box-shadow: 0 10px 30px -5px rgba(0, 15, 30, 0.6);
+/* Subtle editorial grid pattern */
+.bg-grid-pattern {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(212, 163, 115, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 163, 115, 0.12) 1px, transparent 1px);
 }
 
-html.dark .glass-panel:hover {
-  border-color: rgba(123, 189, 232, 0.4);
-  box-shadow: 0 20px 45px -10px rgba(10, 65, 116, 0.5), 0 0 20px rgba(123, 189, 232, 0.1);
-}
-
-html.light .glass-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 247, 252, 0.85) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(189, 216, 233, 0.8);
-  box-shadow: 0 10px 30px -5px rgba(10, 65, 116, 0.05);
-}
-
-html.light .glass-panel:hover {
-  border-color: rgba(78, 142, 162, 0.5);
-  box-shadow: 0 20px 45px -10px rgba(10, 65, 116, 0.12), 0 0 20px rgba(123, 189, 232, 0.15);
+html.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(204, 213, 174, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(204, 213, 174, 0.06) 1px, transparent 1px);
 }

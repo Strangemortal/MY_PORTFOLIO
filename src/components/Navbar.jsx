@@ -1,124 +1,111 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Sun, Moon, Laptop } from 'lucide-react';
+import { Sun, Moon, Laptop, ArrowUpRight } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 import { useTheme } from '../context/ThemeContext';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const { theme, isDark, setTheme } = useTheme();
+  const [logoHovered, setLogoHovered] = useState(false);
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      setScrolled(window.scrollY > 24);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { label: 'Mission', href: '#mission' },
+    { label: 'About', href: '#about' },
     { label: 'Experience', href: '#experience' },
-    { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Achievements', href: '#achievements' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Education', href: '#achievements' },
   ];
 
   return (
     <motion.header
-      initial={{ y: -60, opacity: 0 }}
+      initial={{ y: -48, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-4 sm:pt-6 pointer-events-none"
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-4 sm:pt-5 pointer-events-none"
     >
       <nav
-        className={`pointer-events-auto flex items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 py-2 rounded-full transition-all duration-300 ${
+        className={`pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3 sm:px-4 py-2 rounded-full transition-all duration-300 ${
           scrolled
-            ? 'bg-white/90 dark:bg-[#001D39]/90 backdrop-blur-xl border border-[#BDD8E9] dark:border-[#49769F]/45 shadow-[0_12px_40px_rgba(10,65,116,0.12)] dark:shadow-[0_12px_40px_rgba(0,10,25,0.7)]'
-            : 'bg-white/80 dark:bg-[#001D39]/75 backdrop-blur-md border border-[#BDD8E9]/70 dark:border-[#49769F]/30 shadow-sm'
+            ? 'bg-[#faedcd]/90 dark:bg-[#211e1a]/90 backdrop-blur-xl border-[1.5px] border-[#ccd5ae] dark:border-[#ccd5ae]/25 shadow-[0_12px_40px_rgba(44,37,29,0.1)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)]'
+            : 'bg-[#faedcd]/75 dark:bg-[#211e1a]/75 backdrop-blur-md border-[1.5px] border-[#ccd5ae]/80 dark:border-[#ccd5ae]/15 shadow-sm'
         }`}
       >
-        {/* Brand / Logo (Matches Favicon) */}
+        {/* Brand with Interactive Avatar */}
         <a
           href="#"
-          className="group flex items-center gap-2.5 text-[#001D39] dark:text-white font-mono font-bold text-sm tracking-tight hover:text-[#0A4174] dark:hover:text-[#7BBDE8] transition-colors"
+          onMouseEnter={() => setLogoHovered(true)}
+          onMouseLeave={() => setLogoHovered(false)}
+          className="group flex items-center gap-2.5 text-[#2c251d] dark:text-[#fefae0] font-heading font-bold text-sm tracking-tight pl-1 pr-2"
         >
-          <div className="w-8 h-8 rounded-xl flex items-center justify-center shadow-sm">
-            <svg className="w-8 h-8 transition-transform group-hover:scale-105" viewBox="0 0 64 64" fill="none">
-              <rect
-                x="3"
-                y="3"
-                width="58"
-                height="58"
-                rx="16"
-                ry="16"
-                className="fill-white dark:fill-[#001427] stroke-[#0A4174] dark:stroke-[#7BBDE8]"
-                strokeWidth="2.5"
-              />
-              <path
-                d="M18 19 H28 C32.5 19 35 21.2 35 24 C35 26.5 33 28 30 28.6 C34 29.2 36.5 31.2 36.5 34.5 C36.5 38 33 41 28 41 H18 Z M24 23.5 V27.5 H27 C28.8 27.5 30 26.8 30 25.5 C30 24.2 28.8 23.5 27 23.5 Z M24 32.5 V36.5 H28 C30 36.5 31.5 35.7 31.5 34.5 C31.5 33.3 30 32.5 28 32.5 Z"
-                className="fill-[#001D39] dark:fill-[#FFFFFF]"
-              />
-              <path
-                d="M37 20 L45 28 L37 36"
-                fill="none"
-                className="stroke-[#0A4174] dark:stroke-[#7BBDE8]"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="45" cy="38" r="2.2" className="fill-[#0A4174] dark:fill-[#7BBDE8]" />
-            </svg>
+          <div className="relative w-8 h-8 rounded-full overflow-hidden bg-[#e9edc9] dark:bg-[#2c2721] ring-2 ring-[#d4a373]/60 group-hover:ring-[#d4a373] transition-all">
+            <img
+              src={logoHovered ? '/avatars/cool.png' : '/avatars/wave.png'}
+              alt="Bharat Bhushan"
+              className="w-full h-full object-contain transition-transform duration-200 group-hover:scale-110"
+            />
           </div>
-          <span className="hidden sm:inline font-bold">Bharat.dev</span>
+          <span className="hidden sm:inline font-bold tracking-tight">
+            Bharat<span className="text-[#b57c46] dark:text-[#d4a373]">.dev</span>
+          </span>
         </a>
 
-        {/* Navigation items */}
-        <div className="hidden md:flex items-center gap-1 text-xs font-mono font-medium uppercase tracking-wider text-[#49769F] dark:text-[#BDD8E9]/80">
+        {/* Navigation links */}
+        <div className="hidden md:flex items-center gap-1 text-xs font-medium text-[#6b6154] dark:text-[#c7bfa8]">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="px-3.5 py-1.5 rounded-full hover:text-[#001D39] dark:hover:text-white hover:bg-[#BDD8E9]/30 dark:hover:bg-[#0A4174]/40 transition-all"
+              className="px-3.5 py-1.5 rounded-full hover:text-[#2c251d] dark:hover:text-[#fefae0] hover:bg-[#e9edc9]/70 dark:hover:bg-[#ccd5ae]/10 transition-all"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        {/* System Theme Toggle & CTA */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Theme Selector: Light | System | Dark */}
-          <div className="flex items-center p-0.5 rounded-full border border-[#BDD8E9] dark:border-[#49769F]/40 bg-[#F0F7FC] dark:bg-[#001427]/80 shadow-inner">
+        {/* Theme Switcher & CTA */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center p-0.5 rounded-full border border-[#ccd5ae] dark:border-[#ccd5ae]/20 bg-[#fefae0]/80 dark:bg-[#161412]/90">
             <button
               onClick={() => setTheme('light')}
               title="Light Theme"
+              aria-label="Light Theme"
               className={`p-1.5 rounded-full transition-all ${
                 theme === 'light'
-                  ? 'bg-white text-[#0A4174] shadow-sm'
-                  : 'text-[#49769F] hover:text-[#001D39]'
+                  ? 'bg-[#d4a373] text-[#fefae0] shadow-sm'
+                  : 'text-[#6b6154] hover:text-[#2c251d] dark:hover:text-[#fefae0]'
               }`}
             >
               <Sun className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={() => setTheme('system')}
-              title="System Theme (Auto OS)"
-              className={`p-1.5 rounded-full transition-all text-[10px] font-mono flex items-center gap-1 ${
+              title="System Theme"
+              aria-label="System Theme"
+              className={`p-1.5 rounded-full transition-all ${
                 theme === 'system'
-                  ? 'bg-[#0A4174] dark:bg-[#7BBDE8] text-white dark:text-[#001D39] font-bold shadow-sm'
-                  : 'text-[#49769F] dark:text-[#BDD8E9]/70 hover:text-[#0A4174] dark:hover:text-white'
+                  ? 'bg-[#2c251d] dark:bg-[#d4a373] text-[#fefae0] dark:text-[#161412] shadow-sm'
+                  : 'text-[#6b6154] dark:text-[#c7bfa8] hover:text-[#2c251d] dark:hover:text-[#fefae0]'
               }`}
             >
               <Laptop className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={() => setTheme('dark')}
-              title="Dark Theme (Midnight)"
+              title="Dark Theme"
+              aria-label="Dark Theme"
               className={`p-1.5 rounded-full transition-all ${
                 theme === 'dark'
-                  ? 'bg-[#7BBDE8] text-[#001D39] shadow-sm'
-                  : 'text-[#49769F] dark:text-[#BDD8E9]/70 hover:text-[#001D39] dark:hover:text-white'
+                  ? 'bg-[#d4a373] text-[#161412] shadow-sm'
+                  : 'text-[#6b6154] dark:text-[#c7bfa8] hover:text-[#2c251d] dark:hover:text-[#fefae0]'
               }`}
             >
               <Moon className="w-3.5 h-3.5" />
@@ -127,9 +114,10 @@ export default function Navbar() {
 
           <MagneticButton
             href="#contact"
-            className="px-4 py-1.5 rounded-full text-xs font-bold font-mono tracking-wider uppercase bg-[#0A4174] dark:bg-[#7BBDE8] text-white dark:text-[#001D39] hover:bg-[#001D39] dark:hover:bg-white shadow-sm hover:shadow-[0_0_20px_rgba(123,189,232,0.4)] transition-all font-heading"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#2c251d] dark:bg-[#d4a373] text-[#fefae0] dark:text-[#161412] hover:bg-[#d4a373] dark:hover:bg-[#ccd5ae] transition-all shadow-sm"
           >
-            Connect
+            <span>Let's Talk</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </MagneticButton>
         </div>
       </nav>

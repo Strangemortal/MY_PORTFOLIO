@@ -82,11 +82,11 @@ export default function MouseFollower() {
           y: auraY,
           background: isDark
             ? isHovered
-              ? 'radial-gradient(circle, rgba(10, 65, 116, 0.4) 0%, rgba(123, 189, 232, 0.15) 40%, transparent 70%)'
-              : 'radial-gradient(circle, rgba(10, 65, 116, 0.25) 0%, rgba(78, 142, 162, 0.08) 45%, transparent 70%)'
+              ? 'radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(52, 211, 153, 0.08) 40%, transparent 70%)'
+              : 'radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(20, 184, 166, 0.05) 45%, transparent 70%)'
             : isHovered
-              ? 'radial-gradient(circle, rgba(189, 216, 233, 0.6) 0%, rgba(123, 189, 232, 0.2) 40%, transparent 70%)'
-              : 'radial-gradient(circle, rgba(189, 216, 233, 0.35) 0%, rgba(78, 142, 162, 0.1) 45%, transparent 70%)',
+              ? 'radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(52, 211, 153, 0.08) 40%, transparent 70%)'
+              : 'radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(20, 184, 166, 0.05) 45%, transparent 70%)',
         }}
       />
 
@@ -99,19 +99,19 @@ export default function MouseFollower() {
           width: isHovered ? (hoverType === 'card' ? 56 : 48) : 26,
           height: isHovered ? (hoverType === 'card' ? 56 : 48) : 26,
           borderColor: isDark
-            ? isHovered ? 'rgba(123, 189, 232, 0.7)' : 'rgba(78, 142, 162, 0.4)'
-            : isHovered ? 'rgba(10, 65, 116, 0.7)' : 'rgba(73, 118, 159, 0.4)',
+            ? isHovered ? 'rgba(52, 211, 153, 0.7)' : 'rgba(52, 211, 153, 0.35)'
+            : isHovered ? 'rgba(5, 150, 105, 0.7)' : 'rgba(5, 150, 105, 0.35)',
           backgroundColor: isDark
-            ? isHovered ? 'rgba(10, 65, 116, 0.3)' : 'transparent'
-            : isHovered ? 'rgba(189, 216, 233, 0.3)' : 'transparent',
+            ? isHovered ? 'rgba(16, 185, 129, 0.15)' : 'transparent'
+            : isHovered ? 'rgba(16, 185, 129, 0.12)' : 'transparent',
           boxShadow: isHovered
-            ? isDark ? '0 0 15px rgba(123, 189, 232, 0.25)' : '0 0 15px rgba(10, 65, 116, 0.15)'
+            ? isDark ? '0 0 15px rgba(52, 211, 153, 0.25)' : '0 0 15px rgba(5, 150, 105, 0.15)'
             : 'none',
         }}
         transition={{ type: 'spring', stiffness: 350, damping: 25 }}
       >
         {isHovered && hoverType === 'card' && (
-          <span className={`text-[8px] font-mono font-bold tracking-widest uppercase select-none ${isDark ? 'text-[#7BBDE8]' : 'text-[#0A4174]'}`}>
+          <span className={`text-[8px] font-mono font-bold tracking-widest uppercase select-none ${isDark ? 'text-emerald-300' : 'text-emerald-700'}`}>
             VIEW
           </span>
         )}
@@ -121,8 +121,8 @@ export default function MouseFollower() {
       <motion.div
         className={`fixed top-0 left-0 pointer-events-none z-50 w-2 h-2 -translate-x-1/2 -translate-y-1/2 rounded-full ${
           isDark
-            ? 'bg-[#7BBDE8] shadow-[0_0_8px_#7BBDE8]'
-            : 'bg-[#0A4174] shadow-[0_0_8px_#0A4174]'
+            ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]'
+            : 'bg-emerald-600 shadow-[0_0_8px_#059669]'
         }`}
         style={{
           x: mouseX,
