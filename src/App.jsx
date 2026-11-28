@@ -1088,20 +1088,12 @@ export default function App() {
                   <Mail className="w-6 h-6" />
                 </MagneticButton>
 
-                <MagneticButton
-                  href="tel:+919739449381"
-                  strength={0.4}
-                  className="p-5 sm:p-6 rounded-[22px] bg-white dark:bg-[#0A4174]/50 border border-[#BDD8E9] dark:border-[#49769F]/40 shadow-sm hover:border-[#0A4174] dark:hover:border-[#7BBDE8] hover:text-[#0A4174] dark:hover:text-[#7BBDE8] hover:shadow-md transition-all text-[#001D39] dark:text-[#BDD8E9]"
-                  aria-label="Call Bharat"
-                  title="+91 9739449381"
-                >
-                  <Phone className="w-6 h-6" />
-                </MagneticButton>
+             
               </div>
 
               {/* Direct textual contact summary */}
               <div className="pt-2 text-xs font-mono text-[#49769F] dark:text-[#BDD8E9]/70 space-y-1">
-                <div>Bengaluru, India • (+91) 9739449381</div>
+                <div>Bengaluru, India</div>
                 <div>bharat.workspace974@gmail.com</div>
               </div>
             </div>
