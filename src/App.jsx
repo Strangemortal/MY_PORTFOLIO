@@ -448,13 +448,7 @@ export default function App() {
               <Mail className="w-3.5 h-3.5 text-[#0A4174] dark:text-[#7BBDE8]" />
               <span>bharat.workspace974@gmail.com</span>
             </a>
-            <a 
-              href="tel:+919739449381" 
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 dark:bg-[#001427]/70 border border-[#BDD8E9] dark:border-[#49769F]/40 hover:text-[#0A4174] dark:hover:text-white transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#0A4174] dark:text-[#7BBDE8]" />
-              <span>+91 9739449381</span>
-            </a>
+           
           </motion.div>
 
           {/* MAGNETIC ACTION BUTTONS */}
